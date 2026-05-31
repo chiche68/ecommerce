@@ -1,10 +1,8 @@
 FROM wordpress:latest
 
-RUN rm -f /etc/apache2/mods-enabled/mpm_event.load \
-    /etc/apache2/mods-enabled/mpm_event.conf \
-    /etc/apache2/mods-enabled/mpm_worker.load \
-    /etc/apache2/mods-enabled/mpm_worker.conf \
-    && a2enmod mpm_prefork
+RUN a2dismod mpm_event mpm_worker mpm_prefork --force \
+    && a2enmod mpm_prefork \
+    && service apache2 restart || true
 
 COPY . /var/www/html
 
